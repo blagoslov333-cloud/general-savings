@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Minimalist geometric wallet + rising savings chart mark inside 66dp safe zone -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M34,36 L74,36 C77.31,36 80,38.69 80,42 L80,68 C80,71.31 77.31,74 74,74 L34,74 C30.69,74 28,71.31 28,68 L28,42 C28,38.69 30.69,36 34,36 Z M34,42 L34,68 L74,68 L74,42 Z" />
+    <!-- Coin / savings clasp -->
+    <path
+        android:fillColor="#A7F3D0"
+        android:pathData="M62,51 L78,51 C80.21,51 82,52.79 82,55 C82,57.21 80.21,59 78,59 L62,59 C59.79,59 58,57.21 58,55 C58,52.79 59.79,51 62,51 Z" />
+    <path
+        android:fillColor="#1B5E4B"
+        android:pathData="M63,55 m-2,0 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0" />
+    <!-- Minimal Euro / savings accent bars inside left pocket -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M38,62 L42,62 L42,54 L38,54 Z M45,62 L49,62 L49,49 L45,49 Z M52,62 L56,62 L56,45 L52,45 Z" />
+</vector>

@@ -1,0 +1,11 @@
+# ADR-0005: Zero-Custom-Theme System Android UI (Stock Material 3 + Dynamic Color)
+
+Blagoslov333 Money will ship with **zero custom brand colors, zero custom design skin, and zero hardcoded hex palettes**, using purely stock Jetpack Compose Material 3 components (`Scaffold`, `NavigationBar`, `FloatingActionButton`, `ListItem`, `OutlinedCard`, `LinearProgressIndicator`, `SearchBar`, stock `Icons.Outlined.*`) wrapped in Android's native system theme (`dynamicLightColorScheme(context)` / `dynamicDarkColorScheme(context)` on Android 12+ / API 31+, falling back to stock `lightColorScheme()` / `darkColorScheme()` on API < 31) and default system typography. This supersedes the earlier custom *Calm Botanical Editorial* emerald/amber/terracotta palette in `docs/MOBILE_APP_BLUEPRINT_REPORT.md` so the app automatically adopts the host device's Android colors, dark/light mode, system font, and scaling — feeling like Android's built-in Settings app while keeping the clean single-column layout structure, 3-icon `+` FAB (Camera / Paperclip / Rocket), and multi-account creation.
+
+## Considered Options
+- **Custom Botanical Palette (`Calm Botanical Editorial`, hardcoded `#047857` / `#0F1511` / `#B55342`)** — Rejected for v1: adds custom visual design/color maintenance and breaks the native "looks like my own Android Settings" feel; custom branding can always be layered in later if needed.
+- **Legacy XML Views (`Theme.DeviceDefault`)** — Rejected: inherits OEM widgets on older skins, but conflicts with `ADR-0001` (Jetpack Compose) and slows UI development and testing.
+
+## Consequences
+- Every surface, divider, text, and status indicator consumes strictly `MaterialTheme.colorScheme.*` roles (`surface`, `surfaceVariant`, `primary`, `secondaryContainer`, `tertiaryContainer`, `errorContainer`) and `MaterialTheme.typography.*` (with `tnum` tabular numerals on numeric text) — zero custom hex constants in `:app`.
+- On Android 12+ devices, changing the phone's system theme or wallpaper palette updates Blagoslov333 Money automatically with zero app settings required; on heavily skinned OEMs (One UI / HyperOS), system colors and fonts adapt automatically while component geometry follows standard Android Material 3.

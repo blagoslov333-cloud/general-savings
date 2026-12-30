@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "spec_path": "specs/formal/safe_to_spend_balance.triad.json",
+      "invariant_id": "SAFETY_1",
+      "kind": "safety",
+      "sha256": "3020e5aa789cfcb1a082eb441e950a1fe7ff46ae7229c917e2fd26526ec506a1",
+      "canonical_text": "(safe_to_spend == op_bal - cc_unpaid - obl_unpaid - goals_alloc)",
+      "updated_at_iso": "2026-12-29T23:25:00+00:00"
+    },
+    {
+      "spec_path": "specs/formal/safe_to_spend_balance.triad.json",
+      "invariant_id": "SAFETY_2",
+      "kind": "safety",
+      "sha256": "aa914b9e1066dfed8dc8abbbc79dbd92d6840d5d502ab106e1023369310554f2",
+      "canonical_text": "(cc_repay_delta == 0)",
+      "updated_at_iso": "2026-12-29T23:25:00+00:00"
+    },
+    {
+      "spec_path": "specs/formal/safe_to_spend_balance.triad.json",
+      "invariant_id": "SAFETY_3",
+      "kind": "safety",
+      "sha256": "f81c43aecd1de3f1495716318dc522409e79adfab1ee7bd86a68c79b60596c7c",
+      "canonical_text": "(manual_settle_delta == 0)",
+      "updated_at_iso": "2026-12-29T23:25:00+00:00"
+    },
+    {
+      "spec_path": "specs/formal/safe_to_spend_balance.triad.json",
+      "invariant_id": "SAFETY_4",
+      "kind": "safety",
+      "sha256": "0b2bf3bbf67a27539af5184931cb428bd2cafb6e9a7106afe44f858c3e4b4593",
+      "canonical_text": "(not reserve_tx_goal_double_sub)",
+      "updated_at_iso": "2026-12-29T23:25:00+00:00"
+    },
+    {
+      "spec_path": "specs/formal/safe_to_spend_balance.triad.json",
+      "invariant_id": "SAFETY_5",
+      "kind": "safety",
+      "sha256": "8498d9aa5f92cd317460119b4dbb520a119ad102d567dccb39d42bc4dc9bd3fd",
+      "canonical_text": "(not auto_match_extra_debit)",
+      "updated_at_iso": "2026-12-29T23:25:00+00:00"
+    },
+    {
+      "spec_path": "specs/formal/safe_to_spend_balance.triad.json",
+      "invariant_id": "SAFETY_6",
+      "kind": "safety",
+      "sha256": "05b58f629b58d316481d47789eaab5efbe6f9164a862d0489ee9deaeab5a6be1",
+      "canonical_text": "(daily_pace >= 0)",
+      "updated_at_iso": "2026-12-29T23:25:00+00:00"
+    },
+    {
+      "spec_path": "specs/formal/safe_to_spend_balance.triad.json",
+      "invariant_id": "SAFETY_7",
+      "kind": "safety",
+      "sha256": "ed8852e932656de215f6f6d4a1c1f54cdf65c54826a5c3e9d05ba41abd9c7856",
+      "canonical_text": "(safe_to_spend >= 0 or (daily_pace == 0 and deficit == -safe_to_spend))",
+      "updated_at_iso": "2026-12-29T23:25:00+00:00"
+    },
+    {
+      "spec_path": "specs/formal/safe_to_spend_balance.triad.json",
+      "invariant_id": "SAFETY_8",
+      "kind": "safety",
+      "sha256": "872f1ca5d15433d2040cec9454fbd6e0abaef2c6e1e3f05754dafb7cbe0ae506",
+      "canonical_text": "(not obl_settled or obl_unpaid == 0)",
+      "updated_at_iso": "2026-12-29T23:25:00+00:00"
+    },
+    {
+      "spec_path": "specs/formal/receipt_dedup_upgrade.triad.json",
+      "invariant_id": "SAFETY_1",
+      "kind": "safety",
+      "sha256": "577d58b1ef31434328ec65ada0bdd77fdeb71ce5c6f57ea03a6f3d2d72b95889",
+      "canonical_text": "(receipt_rows <= 1)",
+      "updated_at_iso": "2026-12-30T01:01:00+00:00"
+    },
+    {
+      "spec_path": "specs/formal/receipt_dedup_upgrade.triad.json",
+      "invariant_id": "SAFETY_2",
+      "kind": "safety",
+      "sha256": "358283ce39f6287945483189117596aba8decb1693858e65d6d6b02357d008fb",
+      "canonical_text": "(account_debit_cents <= 2485)",
+      "updated_at_iso": "2026-12-30T01:01:00+00:00"
+    },
+    {
+      "spec_path": "specs/formal/receipt_dedup_upgrade.triad.json",
+      "invariant_id": "SAFETY_3",
+      "kind": "safety",
+      "sha256": "187caee492443948d4d4d13531fdd3119950c95516da559c0e295b7c173b943c",
+      "canonical_text": "(manual_edits_lost == 0)",
+      "updated_at_iso": "2026-12-30T01:01:00+00:00"
+    },
+    {
+      "spec_path": "specs/formal/receipt_dedup_upgrade.triad.json",
+      "invariant_id": "SAFETY_4",
+      "kind": "safety",
+      "sha256": "72923b4a52677a074ade9dde99a9cf7bc5dc739b2a060b9a9899a71d2cf7b6b1",
+      "canonical_text": "(not (stage == 'PDF_UPGRADED' and source_rank < 2))",
+      "updated_at_iso": "2026-12-30T01:01:00+00:00"
+    },
+    {
+      "spec_path": "specs/formal/receipt_dedup_upgrade.triad.json",
+      "invariant_id": "SAFETY_5",
+      "kind": "safety",
+      "sha256": "37010f1b38bb18004f326302c78b808d206614c0ee90ce08767b7b200a9bf993",
+      "canonical_text": "(not (stage == 'PDF_UPGRADED' and account_debit_cents != 2485))",
+      "updated_at_iso": "2026-12-30T01:01:00+00:00"
+    },
+    {
+      "spec_path": "specs/formal/receipt_dedup_upgrade.triad.json",
+      "invariant_id": "SAFETY_6",
+      "kind": "safety",
+      "sha256": "7abf33d30e5a3f274b0d9a687520996be24628eebf98ca84d135ddc78be332c4",
+      "canonical_text": "(not (stage == 'EMPTY' and account_debit_cents != 0))",
+      "updated_at_iso": "2026-12-30T01:01:00+00:00"
+    }
+  ]
+}

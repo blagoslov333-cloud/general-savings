@@ -1,0 +1,114 @@
+{
+  "spec_id": "receipt_dedup_upgrade",
+  "fn_name": "MoneyRepository.ingestReceipt",
+  "verified_atomic_db_guard": true,
+  "yield_boundary_count": 2,
+  "initial_state": {
+    "stage": "EMPTY",
+    "receipt_rows": 0,
+    "account_debit_cents": 0,
+    "source_rank": 0,
+    "qr_locked": false,
+    "manual_edits_saved": 0,
+    "manual_edits_lost": 0,
+    "canary_qr_upgrade": false,
+    "canary_non_qr_delta_upgrade": false,
+    "canary_dup_skipped": false,
+    "canary_ambiguous_flagged": false,
+    "steps": 0
+  },
+  "actions": [
+    {
+      "name": "ingest_photo_ocr_qr",
+      "guard": "stage == 'EMPTY' and steps < 4",
+      "updates": {
+        "stage": "'PHOTO_SAVED'",
+        "receipt_rows": 1,
+        "account_debit_cents": 2485,
+        "source_rank": 1,
+        "qr_locked": "True",
+        "steps": "steps + 1"
+      }
+    },
+    {
+      "name": "ingest_photo_ocr_no_qr_misread",
+      "guard": "stage == 'EMPTY' and steps < 4",
+      "updates": {
+        "stage": "'PHOTO_SAVED'",
+        "receipt_rows": 1,
+        "account_debit_cents": 2400,
+        "source_rank": 1,
+        "qr_locked": "False",
+        "steps": "steps + 1"
+      }
+    },
+    {
+      "name": "user_manual_correct_item",
+      "guard": "stage == 'PHOTO_SAVED' and manual_edits_saved == 0 and steps < 4",
+      "updates": {
+        "manual_edits_saved": 1,
+        "steps": "steps + 1"
+      }
+    },
+    {
+      "name": "atomic_pdf_upgrades_qr_photo",
+      "guard": "stage == 'PHOTO_SAVED' and qr_locked and source_rank == 1 and steps < 4",
+      "updates": {
+        "stage": "'PDF_UPGRADED'",
+        "source_rank": 2,
+        "canary_qr_upgrade": "True",
+        "steps": "steps + 1"
+      }
+    },
+    {
+      "name": "atomic_pdf_upgrades_non_qr_photo_delta",
+      "guard": "stage == 'PHOTO_SAVED' and not qr_locked and source_rank == 1 and steps < 4",
+      "updates": {
+        "stage": "'PDF_UPGRADED'",
+        "source_rank": 2,
+        "account_debit_cents": "account_debit_cents + (2485 - account_debit_cents)",
+        "canary_non_qr_delta_upgrade": "True",
+        "steps": "steps + 1"
+      }
+    },
+    {
+      "name": "reject_duplicate_qr_or_digital",
+      "guard": "((stage == 'PHOTO_SAVED' and qr_locked) or stage == 'PDF_UPGRADED') and steps < 4",
+      "updates": {
+        "canary_dup_skipped": "True",
+        "steps": "steps + 1"
+      }
+    },
+    {
+      "name": "flag_ambiguous_non_qr_same_day",
+      "guard": "stage == 'PHOTO_SAVED' and not qr_locked and steps < 4",
+      "updates": {
+        "canary_ambiguous_flagged": "True",
+        "steps": "steps + 1"
+      }
+    }
+  ],
+  "safety_invariants": [
+    "(receipt_rows <= 1)",
+    "(account_debit_cents <= 2485)",
+    "(manual_edits_lost == 0)",
+    "(not (stage == 'PDF_UPGRADED' and source_rank < 2))",
+    "(not (stage == 'PDF_UPGRADED' and account_debit_cents != 2485))",
+    "(not (stage == 'EMPTY' and account_debit_cents != 0))"
+  ],
+  "canary_predicates": [
+    "(canary_qr_upgrade and manual_edits_saved == 1 and account_debit_cents == 2485)",
+    "(canary_non_qr_delta_upgrade and account_debit_cents == 2485)",
+    "(canary_dup_skipped and receipt_rows == 1)",
+    "(canary_ambiguous_flagged and account_debit_cents == 2400)"
+  ],
+  "liveness_predicates": [
+    "(stage == 'EMPTY' or receipt_rows == 1)"
+  ],
+  "assumed_preconditions": [
+    "Room @Transaction with SQLite UNIQUE index on nullable qr_payload serializes concurrent photo OCR and Android Share Sheet PDF imports (ADR-0003)."
+  ],
+  "out_of_scope": [
+    "Distinct purchases at the same store on the same date explicitly confirmed by user via DuplicateResolution.KEEP_SEPARATE."
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "id": "BG-VARNA-20261228-99102",
+  "storeName": "Lidl Варна — бул. Сливница 185",
+  "storeAddress": "гр. Варна, бул. Сливница 185",
+  "eik": "131071587",
+  "date": "2026-12-28T13:12:45",
+  "currency": {
+    "code": "EUR"
+  },
+  "nraQr": "50291482*0043109*2026-12-28*13:12:45*14.37",
+  "totalAmount": "14.37",
+  "itemsLine": [
+    {
+      "description": "ПИЛ.ФИЛ. ОХЛ. 500Г",
+      "quantity": "1",
+      "currentUnitPrice": "3.89",
+      "originalAmount": "3.89",
+      "taxGroupName": "Б",
+      "discounts": [
+        {
+          "description": "Lidl Plus отстъпка",
+          "discount": "0.60"
+        }
+      ]
+    },
+    {
+      "description": "КИС.МЛЯКО ВЕРЕЯ 400Г",
+      "quantity": "2",
+      "currentUnitPrice": "0.82",
+      "originalAmount": "1.64",
+      "taxGroupName": "Б",
+      "discounts": []
+    },
+    {
+      "description": "БАНАНИ КГ",
+      "quantity": "1.250",
+      "currentUnitPrice": "1.44",
+      "originalAmount": "1.80",
+      "taxGroupName": "Б",
+      "discounts": []
+    },
+    {
+      "description": "ХЛЯБ ДОБРУДЖА 650Г",
+      "quantity": "1",
+      "currentUnitPrice": "0.94",
+      "originalAmount": "0.94",
+      "taxGroupName": "Б",
+      "discounts": []
+    },
+    {
+      "description": "КАФЕ JACOBS MONARCH 250Г",
+      "quantity": "1",
+      "currentUnitPrice": "4.65",
+      "originalAmount": "4.65",
+      "taxGroupName": "Б",
+      "discounts": [
+        {
+          "description": "Lidl Plus купон",
+          "discount": "0.75"
+        }
+      ]
+    },
+    {
+      "description": "БАДЕМИ СУРОВИ 200Г",
+      "quantity": "1",
+      "currentUnitPrice": "2.80",
+      "originalAmount": "2.80",
+      "taxGroupName": "Б",
+      "discounts": []
+    }
+  ],
+  "taxes": [
+    {
+      "taxGroupName": "Б",
+      "percentage": "20.00",
+      "amount": "2.40",
+      "netAmount": "11.97",
+      "taxableAmount": "14.37"
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "spec_id": "safe_to_spend_balance",
+  "fn_name": "SafeToSpendCalculator.compute",
+  "verified_atomic_db_guard": true,
+  "yield_boundary_count": 0,
+  "initial_state": {
+    "op_bal": 1000,
+    "cc_unpaid": 200,
+    "reserve_bal": 2500,
+    "obl_unpaid": 150,
+    "obl_settled": false,
+    "goals_alloc": 100,
+    "safe_to_spend": 550,
+    "daily_pace": 55,
+    "deficit": 0,
+    "cc_repay_delta": 0,
+    "manual_settle_delta": 0,
+    "reserve_tx_goal_double_sub": false,
+    "auto_match_extra_debit": false,
+    "canary_cc_repaid": false,
+    "canary_manual_settled": false,
+    "canary_auto_matched": false,
+    "canary_reserve_moved": false,
+    "canary_deficit_clamped": false,
+    "steps": 0
+  },
+  "actions": [
+    {
+      "name": "repay_credit_card",
+      "guard": "steps < 3 and cc_unpaid == 200 and op_bal >= 200",
+      "updates": {
+        "op_bal": "op_bal - 200",
+        "cc_unpaid": "cc_unpaid - 200",
+        "safe_to_spend": "(op_bal - 200) - (cc_unpaid - 200) - obl_unpaid - goals_alloc",
+        "cc_repay_delta": "((op_bal - 200) - (cc_unpaid - 200) - obl_unpaid - goals_alloc) - safe_to_spend",
+        "daily_pace": "((op_bal - 200) - (cc_unpaid - 200) - obl_unpaid - goals_alloc) // 10 if ((op_bal - 200) - (cc_unpaid - 200) - obl_unpaid - goals_alloc) > 0 else 0",
+        "deficit": "-((op_bal - 200) - (cc_unpaid - 200) - obl_unpaid - goals_alloc) if ((op_bal - 200) - (cc_unpaid - 200) - obl_unpaid - goals_alloc) < 0 else 0",
+        "canary_cc_repaid": "True",
+        "steps": "steps + 1"
+      }
+    },
+    {
+      "name": "settle_obligation_manually",
+      "guard": "steps < 3 and not obl_settled and obl_unpaid == 150",
+      "updates": {
+        "op_bal": "op_bal - 150",
+        "obl_unpaid": 0,
+        "obl_settled": "True",
+        "safe_to_spend": "(op_bal - 150) - cc_unpaid - goals_alloc",
+        "manual_settle_delta": "((op_bal - 150) - cc_unpaid - goals_alloc) - safe_to_spend",
+        "daily_pace": "((op_bal - 150) - cc_unpaid - goals_alloc) // 10 if ((op_bal - 150) - cc_unpaid - goals_alloc) > 0 else 0",
+        "deficit": "-((op_bal - 150) - cc_unpaid - goals_alloc) if ((op_bal - 150) - cc_unpaid - goals_alloc) < 0 else 0",
+        "canary_manual_settled": "True",
+        "steps": "steps + 1"
+      }
+    },
+    {
+      "name": "receipt_auto_match_obligation",
+      "guard": "steps < 3 and not obl_settled and obl_unpaid == 150",
+      "updates": {
+        "op_bal": "op_bal - 150",
+        "obl_unpaid": 0,
+        "obl_settled": "True",
+        "safe_to_spend": "(op_bal - 150) - cc_unpaid - goals_alloc",
+        "daily_pace": "((op_bal - 150) - cc_unpaid - goals_alloc) // 10 if ((op_bal - 150) - cc_unpaid - goals_alloc) > 0 else 0",
+        "deficit": "-((op_bal - 150) - cc_unpaid - goals_alloc) if ((op_bal - 150) - cc_unpaid - goals_alloc) < 0 else 0",
+        "canary_auto_matched": "True",
+        "steps": "steps + 1"
+      }
+    },
+    {
+      "name": "transfer_operational_to_reserve",
+      "guard": "steps < 3 and not canary_reserve_moved",
+      "updates": {
+        "op_bal": "op_bal - 300",
+        "reserve_bal": "reserve_bal + 300",
+        "safe_to_spend": "(op_bal - 300) - cc_unpaid - obl_unpaid - goals_alloc",
+        "daily_pace": "((op_bal - 300) - cc_unpaid - obl_unpaid - goals_alloc) // 10 if ((op_bal - 300) - cc_unpaid - obl_unpaid - goals_alloc) > 0 else 0",
+        "deficit": "-((op_bal - 300) - cc_unpaid - obl_unpaid - goals_alloc) if ((op_bal - 300) - cc_unpaid - obl_unpaid - goals_alloc) < 0 else 0",
+        "canary_reserve_moved": "True",
+        "steps": "steps + 1"
+      }
+    },
+    {
+      "name": "record_large_expense_into_deficit",
+      "guard": "steps < 3 and not canary_deficit_clamped",
+      "updates": {
+        "op_bal": "op_bal - 700",
+        "safe_to_spend": "(op_bal - 700) - cc_unpaid - obl_unpaid - goals_alloc",
+        "daily_pace": "((op_bal - 700) - cc_unpaid - obl_unpaid - goals_alloc) // 10 if ((op_bal - 700) - cc_unpaid - obl_unpaid - goals_alloc) > 0 else 0",
+        "deficit": "-((op_bal - 700) - cc_unpaid - obl_unpaid - goals_alloc) if ((op_bal - 700) - cc_unpaid - obl_unpaid - goals_alloc) < 0 else 0",
+        "canary_deficit_clamped": "True",
+        "steps": "steps + 1"
+      }
+    },
+    {
+      "name": "record_income_salary",
+      "guard": "steps < 3 and op_bal <= 1000",
+      "updates": {
+        "op_bal": "op_bal + 400",
+        "safe_to_spend": "(op_bal + 400) - cc_unpaid - obl_unpaid - goals_alloc",
+        "daily_pace": "((op_bal + 400) - cc_unpaid - obl_unpaid - goals_alloc) // 10 if ((op_bal + 400) - cc_unpaid - obl_unpaid - goals_alloc) > 0 else 0",
+        "deficit": "-((op_bal + 400) - cc_unpaid - obl_unpaid - goals_alloc) if ((op_bal + 400) - cc_unpaid - obl_unpaid - goals_alloc) < 0 else 0",
+        "steps": "steps + 1"
+      }
+    }
+  ],
+  "safety_invariants": [
+    "(safe_to_spend == op_bal - cc_unpaid - obl_unpaid - goals_alloc)",
+    "(cc_repay_delta == 0)",
+    "(manual_settle_delta == 0)",
+    "(not reserve_tx_goal_double_sub)",
+    "(not auto_match_extra_debit)",
+    "(daily_pace >= 0)",
+    "(safe_to_spend >= 0 or (daily_pace == 0 and deficit == -safe_to_spend))",
+    "(not obl_settled or obl_unpaid == 0)"
+  ],
+  "canary_predicates": [
+    "(canary_cc_repaid and cc_unpaid == 0)",
+    "(canary_manual_settled and obl_settled)",
+    "(canary_auto_matched and obl_settled)",
+    "(canary_reserve_moved and reserve_bal == 2800)",
+    "(canary_deficit_clamped and safe_to_spend < 0 and daily_pace == 0 and deficit > 0)"
+  ],
+  "liveness_predicates": [
+    "(steps >= 1 or safe_to_spend == 550)"
+  ],
+  "assumed_preconditions": [
+    "All monetary inputs enter :core-domain as integer EUR cents (Long) via CurrencyConverter (1.95583 HALF_UP); Room @Transaction serializes multi-row balance and obligation commits in Phase 1 (005)."
+  ],
+  "out_of_scope": [
+    "Android Room SQLite persistence concurrency and encrypted SQLCipher storage (verified separately in Phase 1 ticket 005)."
+  ]
+}
